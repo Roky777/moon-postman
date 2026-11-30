@@ -8,6 +8,9 @@ import {FUEL_LOADS, PARTS, PART_ORDER, built, fitPart, flightPerformance, loadPa
 import {bindWorkshopDrag,workshop} from './workshop.js';
 import {fieldBrief} from './field-brief.js';
 import {advanceOrbitScan,orbitChallenge} from './orbit-challenge.js';
+import {finishLaunch, loadLaunchScene, setLaunchProgress, showLaunchError} from '../../../shared/launch.js';
+
+setLaunchProgress(19);
 
 const screen=document.querySelector('#screen');
 const announcement=document.querySelector('#announcement');
@@ -617,4 +620,12 @@ if(new URLSearchParams(location.search).has('debug')){
   window.__moonMission=()=>run;
   window.__spaceVoyage=()=>voyage;
 }
-refresh();
+try {
+  refresh();
+  setLaunchProgress(52);
+  await loadLaunchScene(screen, ['./assets/cruise.png'], 52);
+  finishLaunch();
+} catch(error) {
+  console.error(error);
+  if(!showLaunchError())throw error;
+}

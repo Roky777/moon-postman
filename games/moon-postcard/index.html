@@ -6,11 +6,26 @@
   <meta name="theme-color" content="#141e3a">
   <title>Moon Postcard</title>
   <link rel="stylesheet" href="./moon.css">
+  <link rel="stylesheet" href="../../shared/launch.css">
 </head>
 <body>
+  <section class="game-launch game-launch--moon" aria-label="Moon Postcard loading screen">
+    <img class="launch-backdrop" src="./assets/moon-loading.png" alt="" fetchpriority="high" draggable="false">
+    <h1 class="launch-title">Moon Postcard</h1>
+    <div class="launch-actions">
+      <div class="launch-loading">
+        <p class="launch-label" role="status">Loading…</p>
+        <div class="launch-track">
+          <progress class="launch-meter" max="100" value="0" aria-label="Loading game"></progress>
+          <span class="launch-percent" aria-hidden="true">0%</span>
+        </div>
+      </div>
+      <button type="button" class="launch-retry" hidden>Try again</button>
+    </div>
+  </section>
   <main id="game" aria-label="Moon Postcard">
     <header class="game-header">
-      <a href="./" class="home icon-button" aria-label="Restart game"><span aria-hidden="true">‹</span></a>
+      
       <div class="hud-buttons">
         <button type="button" id="sound" class="icon-button" aria-label="Turn sound off"></button>
         <button type="button" class="hint-button icon-button" aria-label="Show me what to do">?</button>
