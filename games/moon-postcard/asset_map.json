@@ -1,0 +1,218 @@
+{
+  "asteroid-1": {
+    "url": "./assets/asteroid-1.png"
+  },
+  "asteroid-2": {
+    "url": "./assets/asteroid-2.png"
+  },
+  "asteroid-3": {
+    "url": "./assets/asteroid-3.png"
+  },
+  "asteroid-4": {
+    "url": "./assets/asteroid-4.png"
+  },
+  "body-armored": {
+    "url": "./assets/body-armored.png"
+  },
+  "body-blue": {
+    "url": "./assets/body-blue.png"
+  },
+  "body-cushion": {
+    "url": "./assets/body-cushion.png"
+  },
+  "body-ivory": {
+    "url": "./assets/body-ivory.png"
+  },
+  "brush": {
+    "url": "./assets/brush.png"
+  },
+  "camera": {
+    "url": "./assets/camera.png"
+  },
+  "check": {
+    "url": "./assets/check.png"
+  },
+  "core-large": {
+    "url": "./assets/core-large.png"
+  },
+  "core-medium": {
+    "url": "./assets/core-medium.png"
+  },
+  "core-small": {
+    "url": "./assets/core-small.png"
+  },
+  "crater": {
+    "url": "./assets/crater.png"
+  },
+  "cruise": {
+    "url": "./assets/cruise.png"
+  },
+  "dish": {
+    "url": "./assets/dish.png"
+  },
+  "dust": {
+    "url": "./assets/dust.png"
+  },
+  "earth": {
+    "url": "./assets/earth.png"
+  },
+  "earthrise": {
+    "url": "./assets/earthrise.png"
+  },
+  "engine-cruise": {
+    "url": "./assets/engine-cruise.png"
+  },
+  "engine-eco": {
+    "url": "./assets/engine-eco.png"
+  },
+  "engine-single": {
+    "url": "./assets/engine-single.png"
+  },
+  "engine-twin": {
+    "url": "./assets/engine-twin.png"
+  },
+  "explorer-idle": {
+    "url": "./assets/explorer-idle.png"
+  },
+  "explorer-walk": {
+    "url": "./assets/explorer-walk.png"
+  },
+  "flight-table": {
+    "url": "./assets/flight-table.png"
+  },
+  "hand": {
+    "url": "./assets/hand.png"
+  },
+  "hangar": {
+    "url": "./assets/hangar.png"
+  },
+  "jupiter": {
+    "url": "./assets/jupiter.png"
+  },
+  "jupiter-detail": {
+    "url": "./assets/jupiter-detail.png"
+  },
+  "lamp": {
+    "url": "./assets/lamp.png"
+  },
+  "lander": {
+    "url": "./assets/lander.png"
+  },
+  "launchpad": {
+    "url": "./assets/launchpad.png"
+  },
+  "lookout": {
+    "url": "./assets/lookout.png"
+  },
+  "mars": {
+    "url": "./assets/mars.png"
+  },
+  "mars-detail": {
+    "url": "./assets/mars-detail.png"
+  },
+  "mars-landing": {
+    "url": "./assets/mars-landing.png"
+  },
+  "mercury": {
+    "url": "./assets/mercury.png"
+  },
+  "mercury-detail": {
+    "url": "./assets/mercury-detail.png"
+  },
+  "moon": {
+    "url": "./assets/moon.png"
+  },
+  "moon-map": {
+    "url": "./assets/moon-map.png"
+  },
+  "neptune": {
+    "url": "./assets/neptune.png"
+  },
+  "neptune-detail": {
+    "url": "./assets/neptune-detail.png"
+  },
+  "nose-beacon": {
+    "url": "./assets/nose-beacon.png"
+  },
+  "nose-gold": {
+    "url": "./assets/nose-gold.png"
+  },
+  "nose-orange": {
+    "url": "./assets/nose-orange.png"
+  },
+  "nose-teal": {
+    "url": "./assets/nose-teal.png"
+  },
+  "space-effects": {
+    "url": "./assets/audio/space-effects.wav"
+  },
+  "observatory-music": {
+    "url": "./assets/audio/observatory.mp3"
+  },
+  "play-button-face": {
+    "url": "./assets/play-button-face.png"
+  },
+  "play-green-face": {
+    "url": "./assets/play-green-face.png"
+  },
+  "postcard": {
+    "url": "./assets/postcard.png"
+  },
+  "ridge-map": {
+    "url": "./assets/ridge-map.png"
+  },
+  "rocket": {
+    "url": "./assets/rocket.png"
+  },
+  "rocks": {
+    "url": "./assets/rocks.png"
+  },
+  "saturn": {
+    "url": "./assets/saturn.png"
+  },
+  "saturn-detail": {
+    "url": "./assets/saturn-detail.png"
+  },
+  "sound-gloss": {
+    "url": "./assets/sound-gloss.png"
+  },
+  "sound-muted-gloss": {
+    "url": "./assets/sound-muted-gloss.png"
+  },
+  "stars": {
+    "url": "./assets/stars.png"
+  },
+  "sun": {
+    "url": "./assets/sun.png"
+  },
+  "tank-large": {
+    "url": "./assets/tank-large.png"
+  },
+  "tank-medium": {
+    "url": "./assets/tank-medium.png"
+  },
+  "tank-small": {
+    "url": "./assets/tank-small.png"
+  },
+  "telescope": {
+    "url": "./assets/telescope.png"
+  },
+  "tracks": {
+    "url": "./assets/tracks.png"
+  },
+  "uranus": {
+    "url": "./assets/uranus.png"
+  },
+  "uranus-detail": {
+    "url": "./assets/uranus-detail.png"
+  },
+  "venus": {
+    "url": "./assets/venus.png"
+  },
+  "venus-detail": {
+    "url": "./assets/venus-detail.png"
+  },
+  "voyage-stars": {
+    "url": "./assets/voyage-stars.png"
+  }
+}
