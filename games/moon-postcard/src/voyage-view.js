@@ -131,7 +131,7 @@ export function placeVoyage(voyage, chart = false, moonComplete = false) {
     const {x,y}=rockPosition(rock,voyage.age);
     crossing.style.cssText=`--rock-size:${rock.r*2}px;--x:${x}px;--y:${y}px;rotate:${(voyage.age-rock.born)*.07}deg`;
     const image=crossing.firstElementChild;
-    if(!image.src.endsWith(rock.sprite+'.png'))image.src='./assets/'+rock.sprite+'.png';
+    if(!image.src.endsWith(rock.sprite+'.webp'))image.src='./assets/'+rock.sprite+'.webp';
     mark.style.cssText=`--x:${rock.cross.x}px;--y:${rock.cross.y}px`;
   }
   ship.classList.toggle('bump',voyage.age-voyage.grazedAt<235);
@@ -150,7 +150,7 @@ export function placeVoyage(voyage, chart = false, moonComplete = false) {
   const shutter=document.querySelector('[data-action="orbit-camera"]');
   shutter.disabled=!ready;
   const marsLanding=ready?.id==='mars'&&!voyage.photos.includes('mars-detail');
-  const shutterIcon='./assets/'+(marsLanding?'lander':'camera')+'.png';
+  const shutterIcon='./assets/'+(marsLanding?'lander':'camera')+'.webp';
   if(shutter.querySelector('img').getAttribute('src')!==shutterIcon){
     shutter.querySelector('img').src=shutterIcon;
   }

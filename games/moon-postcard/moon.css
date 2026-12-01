@@ -54,7 +54,7 @@ h2 { font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 600; }
   line-height: 1;
   font-size: 1.55rem;
   font-weight: 600;
-  background: url("./assets/play-button-face.png") center / 100% 100% no-repeat;
+  background: url("./assets/play-button-face.webp") center / 100% 100% no-repeat;
 }
 .home span { margin-top: -5px; font-size: 2.08rem; }
 .hint-button { justify-self: end; }
@@ -114,7 +114,7 @@ h2 { font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 600; }
   white-space: nowrap;
 }
 .button img { width: 27px; height: 27px; object-fit: contain; }
-.button.primary { background: url("./assets/play-green-face.png") center / 100% 100% no-repeat; color: #234a2b; border-color: transparent; box-shadow: none; }
+.button.primary { background: url("./assets/play-green-face.webp") center / 100% 100% no-repeat; color: #234a2b; border-color: transparent; box-shadow: none; }
 .button:active:not(:disabled) { transform: translateY(2px); }
 .button:disabled { opacity: .46; }
 .button.muted:not(.primary) { background: #ebdfcc; color: #4c4351; }
@@ -147,11 +147,11 @@ h2 { font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 600; }
   justify-content: center;
   gap: clamp(12px, 2.2dvh, 23px);
   padding: calc(var(--top) + 54px) var(--right) var(--bottom) var(--left);
-  background: linear-gradient(#0c173c8c,#27345388), url("./assets/moon-map.png") center / cover no-repeat;
+  background: linear-gradient(#0c173c8c,#27345388), url("./assets/moon-map.webp") center / cover no-repeat;
 }
 .flight-picture { overflow: hidden; position: relative; display: block; border-radius: 8px; aspect-ratio: 1.66; background: radial-gradient(ellipse at 43% 110%, #566fa7, #172b56 65%, #101935); }
 .flight-picture.launch { background: linear-gradient(#5eb6df,#d8f0ed); }
-.flight-picture.fly { background: linear-gradient(#1b244240,#1a264c33), url("./assets/moon-map.png") right top / 135% 235%; }
+.flight-picture.fly { background: linear-gradient(#1b244240,#1a264c33), url("./assets/moon-map.webp") right top / 135% 235%; }
 .flight-picture.land { background: linear-gradient(#19254c,#48527f); }
 .flight-picture img { position: absolute; }
 .flight-ground { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
@@ -245,7 +245,7 @@ h2 { font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 600; }
   bottom: -8px;
   width: 30px;
   height: 35px;
-  background: url("./assets/hand.png") center / contain no-repeat;
+  background: url("./assets/hand.webp") center / contain no-repeat;
   pointer-events: none;
   animation: point .8s ease-in-out 2 alternate;
 }
@@ -288,7 +288,7 @@ h2 { font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 600; }
     text-align: center;
     gap: 14px;
     color: #fff2d3;
-    background: linear-gradient(#0e183dc2,#181f42cf),url("./assets/moon-map.png") center / cover;
+    background: linear-gradient(#0e183dc2,#181f42cf),url("./assets/moon-map.webp") center / cover;
   }
   .rotate-note img { width: 94px; height: 94px; margin: 0 auto 9px; }
   .rotate-note p { font-size: 1.12rem; }
@@ -304,7 +304,7 @@ h2 { font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 600; }
 .mission-trail { position: absolute; left: var(--left); bottom: var(--bottom); display: flex; gap: 7px; z-index: 3; }
 .mission-trail .button { min-height: 44px; }
 
-.flight-pilot.piloting { background: radial-gradient(ellipse at 55% 80%, #5e5a9633, #151f4700), url("./assets/moon-map.png") right 0 / 135% 235%; }
+.flight-pilot.piloting { background: radial-gradient(ellipse at 55% 80%, #5e5a9633, #151f4700), url("./assets/moon-map.webp") right 0 / 135% 235%; }
 .survey-tools {
   position: absolute; z-index: 3; inset: auto var(--right) var(--bottom) var(--left);
   display: flex; align-items: center; justify-content: center; gap: clamp(8px,3vw,33px);
@@ -342,7 +342,7 @@ h2 { font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 600; }
 .voyage-stars {
   inset: 0;
   background: radial-gradient(ellipse at 53% 75%,#4a5c8533,transparent 65%),
-    url("./assets/voyage-stars.png") 0 center / auto 100% repeat-x;
+    url("./assets/voyage-stars.webp") 0 center / auto 100% repeat-x;
 }
 .voyage-world { transform-origin: left top; }
 .voyage-planet, .voyage-earth, .orbit-point { position: absolute; transform: translate(-50%,-50%); text-align: center; }
@@ -399,7 +399,7 @@ h2 { font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 600; }
 .voyage-goal:not(:has(i)) { grid-template-columns: auto; }
 
 .orbit-view {
-  background: url("./assets/voyage-stars.png") center / cover;
+  background: url("./assets/voyage-stars.webp") center / cover;
   cursor: crosshair;
 }
 .orbit-detail { width: 100%; height: 100%; object-fit: cover; animation: photo-in .34s ease-out; }
@@ -435,7 +435,7 @@ h2 { font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 600; }
 .album-empty img { width: 25px; height: 25px; opacity: .57; }
 .album-image {
   position: relative; width: 100%; height: clamp(53px,15dvh,136px); overflow: hidden;
-  border-radius: 5px; background: url("./assets/voyage-stars.png") center / cover;
+  border-radius: 5px; background: url("./assets/voyage-stars.webp") center / cover;
 }
 .album-image.wide img { position: absolute; inset: 5% 0; height: 90%; width: 100%; object-fit: contain; }
 .album-image.detail img { width: 100%; height: 100%; object-fit: cover; }
@@ -526,7 +526,7 @@ h2 { font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 600; }
   min-height: 270px; height: 100dvh; width: 100%;
   padding: var(--top) var(--right) var(--bottom) var(--left);
   gap: clamp(8px,1.7dvh,20px);
-  background: url("./assets/hangar.png") center 69% / cover no-repeat;
+  background: url("./assets/hangar.webp") center 69% / cover no-repeat;
 }
 .workshop .screen-heading, .chart-layout .screen-heading {
   position: static; min-height: var(--hud-size); margin-inline: calc(var(--hud-size) * 2 + 8px);
@@ -618,7 +618,7 @@ h2 { font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 600; }
 .launch-controls .button:disabled { background: #b1a69bcf; box-shadow: none; color: #382944; opacity: .72; }
 
 .voyage-stars {
-  background-image: radial-gradient(1px 1px at 32px 18px,#c9cef77d 80%,transparent),url("./assets/cruise.png");
+  background-image: radial-gradient(1px 1px at 32px 18px,#c9cef77d 80%,transparent),url("./assets/cruise.webp");
   background-size: 139px 103px,max(140vw,190dvh) auto;
   background-position: 0 0,center;
   background-repeat: repeat,no-repeat;
@@ -815,7 +815,7 @@ meter::-webkit-meter-optimum-value { background: linear-gradient(#f5d78a,#da962b
 }
 .mars-descent:not(.over-pad) ~ .orbit-tools [data-action="mars-touchdown"] { filter: saturate(.65); }
 /* Keep the objective, field steps, and mission trail inside one composition. */
-.mission-scene { background: #14244f url("./assets/cruise.png") center / cover; }
+.mission-scene { background: #14244f url("./assets/cruise.webp") center / cover; }
 .mission-glow {
   position: absolute; inset: 0;
   background: radial-gradient(ellipse at 33% 39%,#527dbd61,transparent 43%),
@@ -1057,7 +1057,7 @@ meter::-webkit-meter-optimum-value { background: linear-gradient(#f5d78a,#da962b
 .crater-print {
   width: clamp(65px,15dvh,150px); aspect-ratio: 1.36;
   border: 2px solid #d6ae72; border-bottom: 5px solid #d6ae72; border-radius: 8px;
-  background: #252739 url("./assets/mercury-detail.png") 50% 52% / auto 185% no-repeat;
+  background: #252739 url("./assets/mercury-detail.webp") 50% 52% / auto 185% no-repeat;
   box-shadow: 0 3px 7px #060a25c7;
 }
 .crater-match > .crater-print { border-color: #fff0c8; outline: 2px solid #e7ba68; }
@@ -1076,7 +1076,7 @@ meter::-webkit-meter-optimum-value { background: linear-gradient(#f5d78a,#da962b
 .survey-clouds { position: absolute; inset: 0; clip-path: circle(49%); pointer-events: none; }
 .survey-clouds::before, .survey-clouds::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(145deg,#fff0b0ae,#efd59d42),url("./assets/venus-detail.png") center / cover;
+  background: linear-gradient(145deg,#fff0b0ae,#efd59d42),url("./assets/venus-detail.webp") center / cover;
   mask-image: linear-gradient(115deg,#000 42%,transparent 64%);
   translate: calc(var(--cloud-opening,0) * -66%) 0;
 }

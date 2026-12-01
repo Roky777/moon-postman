@@ -1,7 +1,7 @@
 import {atLander, currentLandmark, expedition, hasPhoto} from './mission.js';
 import {rocketPicture} from './rocket.js';
 
-export const art = (id, cls = '') => `<img class="${cls}" src="./assets/${id}.png" alt="" draggable="false">`;
+export const art = (id, cls = '') => `<img class="${cls}" src="./assets/${id}.webp" alt="" draggable="false">`;
 
 export function action(id, label, options = {}) {
   const {icon, primary = false, muted = false, disabled = false, value, guide = false} = options;

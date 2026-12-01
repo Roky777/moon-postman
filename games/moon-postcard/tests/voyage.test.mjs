@@ -13,8 +13,8 @@ test('the fourth part has to be fitted in existing saved rockets',()=>{
   assert.equal(fitPart(rocket,3,3),false);
   assert.equal(fitPart(rocket,3,2),true);
   assert.equal(built(rocket),true);
-  assert.match(rocketPicture(rocket),/nose-gold\.png/);
-  assert.match(rocketPicture(rocket),/core-large\.png/);
+  assert.match(rocketPicture(rocket),/nose-gold\.webp/);
+  assert.match(rocketPicture(rocket),/core-large\.webp/);
 });
 
 test('fuel weight can overload an engine and a lighter fill can make the trip',()=>{

@@ -13,12 +13,12 @@ export class MissionSound {
     try{this.muted=localStorage.getItem('moon-postcard:muted')==='1';}catch{this.muted=false;}
     this.music=new Audio(musicURL);
     this.music.loop=true;
-    this.music.preload='none';
+    this.music.preload='auto';
     this.music.volume=musicLevel;
     this.sources=new Set();
     this.power=0;
     this.generation=0;
-    this.bytes=fetch(effectsURL).then(response=>response.ok?response.arrayBuffer():null).catch(()=>null);
+    this.bytes=fetch(effectsURL,{priority:'low'}).then(response=>response.ok?response.arrayBuffer():null).catch(()=>null);
     document.addEventListener('visibilitychange',()=>this.sync());
   }
 

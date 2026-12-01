@@ -3,12 +3,12 @@ import {flightCutscene, landmarkView, moonView, postcard, surveyView} from './vi
 import {MissionSound} from './sound.js';
 import {bindPilot} from './pilot.js';
 import {albumView, cameraView, placeCloudScan, placeMarsDescent, placeOrbitAim, placeVoyage, voyageView} from './voyage-view.js';
-import {EARTH_PORT, FIELD_MISSIONS, arrivalFor, atEarth, atMoon, beginVoyage, buildReport, canFlyOnward, canTransmit, capturePlanet, chooseDestination, fly, launchVoyage, mapGroup, nearPlanet, nextMission, receiveSupply, startCamera} from './voyage.js';
+import {ASTEROIDS, DESTINATIONS, EARTH_PORT, FIELD_MISSIONS, PLANETS, arrivalFor, atEarth, atMoon, beginVoyage, buildReport, canFlyOnward, canTransmit, capturePlanet, chooseDestination, fly, launchVoyage, mapGroup, nearPlanet, nextMission, receiveSupply, startCamera} from './voyage.js';
 import {FUEL_LOADS, PARTS, PART_ORDER, built, fitPart, flightPerformance, loadParts, rocketStats} from './rocket.js';
 import {bindWorkshopDrag,workshop} from './workshop.js';
 import {fieldBrief} from './field-brief.js';
 import {advanceOrbitScan,orbitChallenge} from './orbit-challenge.js';
-import {finishLaunch, loadLaunchScene, setLaunchProgress, showLaunchError} from '../../../shared/launch.js';
+import {finishLaunch, loadLaunchScene, setLaunchProgress, showLaunchError} from '../../../shared/launch.js?v=2';
 
 setLaunchProgress(19);
 
@@ -546,7 +546,7 @@ bindWorkshopDrag(screen,part=>{
 
 function audioButton() {
   soundButton.setAttribute('aria-label',sound.muted?'Turn sound on':'Turn sound off');
-  soundButton.innerHTML=`<img src="./assets/${sound.muted?'sound-muted-gloss':'sound-gloss'}.png" alt="">`;
+  soundButton.innerHTML=`<img src="./assets/${sound.muted?'sound-muted-gloss':'sound-gloss'}.webp" alt="">`;
 }
 soundButton.addEventListener('click',()=>{sound.toggle();audioButton();});
 audioButton();
@@ -623,7 +623,18 @@ if(new URLSearchParams(location.search).has('debug')){
 try {
   refresh();
   setLaunchProgress(52);
-  await loadLaunchScene(screen, ['./assets/cruise.png'], 52);
+  const art = [
+    'cruise', 'hangar', 'voyage-stars', 'play-button-face', 'play-green-face',
+    'hand', 'sound-gloss', 'sound-muted-gloss', 'rocket', 'brush', 'stars',
+    'camera', 'check', 'dish', 'dust', 'lander', 'lookout', 'mars-landing', 'postcard',
+    'explorer-idle', 'explorer-walk', 'sun',
+    ...DESTINATIONS.map(planet=>planet.id),
+    ...PLANETS.map(planet=>planet.id+'-detail'),
+    ...ASTEROIDS.map(rock=>rock.sprite),
+    ...PARTS.flatMap(part=>part.options.map(option=>option.sprite)),
+    ...MISSIONS.flatMap(({map,sites})=>[map,...sites.map(site=>site.id)]),
+  ];
+  await loadLaunchScene(screen, art.map(id=>`./assets/${id}.webp`), 52, ['600 1em Fredoka']);
   finishLaunch();
 } catch(error) {
   console.error(error);

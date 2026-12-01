@@ -98,12 +98,12 @@ export function rocketLayout(choices) {
 }
 
 export function rocketPicture(choices, cls = '') {
-  if(!choices)return `<img class="${cls}" src="./assets/rocket.png" alt="" draggable="false">`;
+  if(!choices)return `<img class="${cls}" src="./assets/rocket.webp" alt="" draggable="false">`;
   const {width,height,pieces}=rocketLayout(choices);
   return `<span class="built-rocket ${cls}" style="--hull-ratio:${width/height}" aria-hidden="true">${pieces.map(piece=>{
     const {slot,sprite,empty}=piece;
     const style=`--y:${piece.top/height*100}%;--w:${piece.width/width*100}%;--h:${piece.height/height*100}%`;
     return empty?`<i class="part part-${slot} empty-part" style="${style}"></i>`:
-      `<img class="part part-${slot}" style="${style}" src="./assets/${sprite}.png" alt="" draggable="false">`;
+      `<img class="part part-${slot}" style="${style}" src="./assets/${sprite}.webp" alt="" draggable="false">`;
   }).join('')}</span>`;
 }
