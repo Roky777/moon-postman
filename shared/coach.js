@@ -52,7 +52,7 @@ export function createCoach(game) {
     return false;
   }
   function complete(id) {
-    if (!id) return;
+    if (!id || done(id)) return;
     completed.add(id);
     try { localStorage.setItem(prefix + id, '1'); } catch {}
     if (id === lesson) hide();

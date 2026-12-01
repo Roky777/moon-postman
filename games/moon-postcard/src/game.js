@@ -1,4 +1,4 @@
-import {coachHand, createCoach} from '../../../shared/coach.js';
+import {coachHand, createCoach} from '../../../shared/coach.js?v=2';
 import {MISSIONS, atLander, clamp, currentLandmark, expedition, mission, moonPhoto, openSurvey, sendPostcard} from './mission.js';
 import {flightCutscene, landmarkView, moonView, postcard, surveyView} from './view.js';
 import {MissionSound} from './sound.js';
@@ -100,14 +100,25 @@ function teachMission(){
   if(run.phase==='voyage'&&!chart&&!voyage.steered){
     return coach.show('fly',find('.pilot-instruction'),'Hold where you want to fly. Follow the gold arrow.',false);
   }
-  if(run.phase==='moon'&&walkGoal===null){
+  if(run.phase==='arrival'&&arrival?.id==='moon'){
+    return coach.show('land',find('[data-action="land-moon"]'),'Tap Land to visit the Moon.');
+  }
+  if(run.phase==='moon'&&walkGoal===null&&!cleared.length){
     const closer=find('[data-action="survey"]');
     const next=expedition(run).sites.find(site=>!run.photos.includes(site.id));
-    return coach.show('photo',closer||(next&&find(`[data-action="walk-to"][data-value="${next.id}"]`)),
-      closer?'Tap Look closer.':'Tap a landmark to walk there.');
+    const send=find('[data-action="postcard"]');
+    if(send)return coach.show('postcard',send,'Tap Send photos to finish your Moon mission.');
+    if(!next)return coach.show('postcard',find('.moon-actions [data-value="base"]'),'Tap Back to lander.');
+    const unvisited=find(`[data-action="walk-to"][data-value="${next.id}"]`);
+    const atNewSite=closer&&currentLandmark(run)?.id===next.id;
+    return coach.show(run.photos.length?'postcard':'photo',atNewSite?closer:unvisited,
+      atNewSite?'Tap Look closer.':run.photos.length?'Tap the next landmark.':'Tap a landmark to walk there.');
   }
-  if(run.phase==='survey'&&!surveyCaptured){
-    return coach.show('photo',find('.survey-tools [data-action="moon-shutter"]'),'Tap Take photo.');
+  if(run.phase==='survey'&&!cleared.length){
+    const shutter=find('.survey-tools [data-action="moon-shutter"]');
+    if(shutter)return coach.show(run.photos.length?'postcard':'photo',shutter,'Tap Take photo.');
+    const next=find('.survey-tools [data-action="return-moon"]');
+    return coach.show('postcard',next,`Tap ${next?.textContent.trim()}.`);
   }
   coach.hide();
 }
@@ -189,8 +200,8 @@ function cue(force) {
   if(run.phase==='arrival'||run.phase==='field-brief'){
     if(force){
       const button=screen.querySelector('.arrival-actions .primary, .mission-copy .primary');
-      button.focus({preventScroll:true});
-      tell(button.textContent.trim());
+      button?.focus({preventScroll:true});
+      if(button)tell(button.textContent.trim());
     }
     return;
   }
@@ -323,6 +334,7 @@ function beginFlight() {
 
 function land() {
   if(!atMoon(voyage))return;
+  coach.complete('land');
   if(cleared.includes(run.expedition))run=mission(cleared.includes(0)&&!cleared.includes(1)?1:0);
   if(reduced.matches){
     sound.play('land');
@@ -523,6 +535,7 @@ screen.addEventListener('click',event=>{
     case 'postcard':
       if(action==='lander'&&surfaceActive()&&!atLander(surfaceRun()))return walkToward(.50);
       if(sendPostcard(run)){
+        coach.complete('postcard');
         moonSupply=cleared.includes(run.expedition)?0:receiveSupply(voyage);
         if(!cleared.includes(run.expedition))cleared.push(run.expedition);
         save('expeditions',cleared);
