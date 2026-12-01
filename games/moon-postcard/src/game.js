@@ -1,3 +1,4 @@
+import {coachHand, createCoach} from '../../../shared/coach.js';
 import {MISSIONS, atLander, clamp, currentLandmark, expedition, mission, moonPhoto, openSurvey, sendPostcard} from './mission.js';
 import {flightCutscene, landmarkView, moonView, postcard, surveyView} from './view.js';
 import {MissionSound} from './sound.js';
@@ -16,6 +17,7 @@ const screen=document.querySelector('#screen');
 const announcement=document.querySelector('#announcement');
 const soundButton=document.querySelector('#sound');
 const sound=new MissionSound();
+const coach=createCoach('moon');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const portrait=matchMedia('(orientation: portrait) and (max-width: 950px)');
 sound.setPaused(portrait.matches);
@@ -54,7 +56,9 @@ const pilot=bindPilot(screen,{
   active:()=>run.phase==='voyage'&&!chart&&!portrait.matches,
   advance:(x,y,elapsed,pushing,throttle,aim)=>{
     const hazard=voyage.hazard, fuel=voyage.fuel, low=voyage.profile.capacity*.23;
+    const wasSteering=voyage.steered;
     const impact=fly(voyage,x,y,elapsed,pushing,throttle,aim);
+    if(!wasSteering&&voyage.steered)coach.complete('fly');
     if(impact){sound.play(impact==='Shield held'?'shield':'bump');tell(impact);}
     const lowFuel=(fuel>0&&!voyage.fuel)||(fuel>low&&voyage.fuel<=low);
     if(lowFuel)sound.play('low');
@@ -79,6 +83,33 @@ function stopWalking() {
   if(walkingFrame)cancelAnimationFrame(walkingFrame);
   walkingFrame=lastFrame=null;
   screen.querySelector('.astronaut')?.classList.remove('walking');
+}
+
+function teachMission(){
+  if(portrait.matches)return coach.hide();
+  const find=selector=>screen.querySelector(selector);
+  if(run.phase==='field-brief'&&!inFlightBrief){
+    const build=find('[data-action="mission-build"]');
+    return coach.show('build',build,'Tap Build rocket.');
+  }
+  if(run.phase==='workshop'&&!coach.done('build')){
+    const launch=find('[data-action="fly-built"]:not(:disabled)');
+    return coach.show('build',launch||find('[data-action="fit-part"][data-guide]')||find('[data-action="fit-part"]'),
+      launch?'Tap Launch.':'Tap a part to fit it to your rocket.');
+  }
+  if(run.phase==='voyage'&&!chart&&!voyage.steered){
+    return coach.show('fly',find('.pilot-instruction'),'Hold where you want to fly. Follow the gold arrow.',false);
+  }
+  if(run.phase==='moon'&&walkGoal===null){
+    const closer=find('[data-action="survey"]');
+    const next=expedition(run).sites.find(site=>!run.photos.includes(site.id));
+    return coach.show('photo',closer||(next&&find(`[data-action="walk-to"][data-value="${next.id}"]`)),
+      closer?'Tap Look closer.':'Tap a landmark to walk there.');
+  }
+  if(run.phase==='survey'&&!surveyCaptured){
+    return coach.show('photo',find('.survey-tools [data-action="moon-shutter"]'),'Tap Take photo.');
+  }
+  coach.hide();
 }
 
 function refresh(focus) {
@@ -123,6 +154,7 @@ function refresh(focus) {
     if(target?.matches('h1'))target.tabIndex=-1;
     target?.focus({preventScroll:true});
   }
+  teachMission();
   clearTimeout(hintTimer);
   hintTimer=setTimeout(()=>cue(false),5000);
 }
@@ -220,6 +252,7 @@ function moonPosition(force = false) {
   if(lander)lander.setAttribute('aria-label',atLander(surface)?'Send photos from the lander':'Back to the lander');
   screen.querySelector('#prompt').textContent=landmark?.name||(surface.surface==='mars'?'Explore Mars':surface.photos.length===2?(atLander(surface)?'Send your photos':'Back to the lander'):'Explore the Moon');
   if(landmark&&!force)tell(landmark.name);
+  teachMission();
 }
 
 function walk(time) {
@@ -270,6 +303,7 @@ function walkToward(position,inspect=null) {
 function beginFlight() {
   const profile=rocketStats(rocket,fill);
   if(!built(rocket)||buildReport(planned,profile,refitOrigin).heavy)return;
+  coach.complete('build');
   const local=!atEarth(refitOrigin);
   chooseDestination(voyage,planned);
   launchVoyage(voyage,profile,refitOrigin);
@@ -479,6 +513,7 @@ screen.addEventListener('click',event=>{
       return;
     case 'moon-shutter':
       if(moonPhoto(run)){
+        coach.complete('photo');
         surveyCaptured=true;
         sound.play('camera');
         return refresh('[data-action="return-moon"]');
@@ -612,6 +647,7 @@ window.addEventListener('resize',()=>{
   sound.setPaused(portrait.matches);
   if(portrait.matches){pilot.stop();stopWalking();}
   else{moonPosition();placeVoyage(voyage,chart,cleared.length>0);}
+  teachMission();
 });
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){pilot.stop();stopWalking();}
@@ -634,7 +670,7 @@ try {
     ...PARTS.flatMap(part=>part.options.map(option=>option.sprite)),
     ...MISSIONS.flatMap(({map,sites})=>[map,...sites.map(site=>site.id)]),
   ];
-  await loadLaunchScene(screen, art.map(id=>`./assets/${id}.webp`), 52, ['600 1em Fredoka']);
+  await loadLaunchScene(screen, [coachHand, ...art.map(id=>`./assets/${id}.webp`)], 52, ['600 1em Fredoka']);
   finishLaunch();
 } catch(error) {
   console.error(error);
