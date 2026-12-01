@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "python3 -m http.server 5173"
+    "start": "python3 -m http.server 5173",
+    "check:upload": "node scripts/package-game-upload.mjs moon-postcard --check",
+    "package:upload": "node scripts/package-game-upload.mjs moon-postcard"
   }
 }
